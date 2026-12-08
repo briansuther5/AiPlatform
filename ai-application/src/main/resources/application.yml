@@ -1,3 +1,20 @@
 spring:
   application:
     name: enterprise-ai-platform
+  # H2 in-memory database standing in for Oracle. schema.sql and data.sql hold made-up tables and demo data.
+  datasource:
+    url: jdbc:h2:mem:aiplatform;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/gov-validation/schema.sql
+      data-locations: classpath:db/gov-validation/data.sql
+
+aiplatform:
+  demo:
+    # Runs the grouping and pattern pipeline on the demo batch at startup and prints what it did.
+    enabled: true
+    batch-id: B20261208
+    show-payload-for: G-17
